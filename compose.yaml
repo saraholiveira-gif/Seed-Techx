@@ -1,0 +1,14 @@
+# Protótipos estáticos locais. Eles NÃO têm autenticação ou banco de dados.
+services:
+  site:
+    profiles: [site]
+    build: { context: ., args: { MODULE: site } }
+    ports: ["127.0.0.1:8080:80"]
+  crm:
+    profiles: [crm]
+    build: { context: ., args: { MODULE: crm } }
+    ports: ["127.0.0.1:8081:80"]
+  erp:
+    profiles: [erp]
+    build: { context: ., args: { MODULE: erp } }
+    ports: ["127.0.0.1:8082:80"]
